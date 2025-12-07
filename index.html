@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <header class="header">
+            <h1>🌤️ Weather</h1>
+            <p class="subtitle">Get real-time weather updates</p>
+        </header>
+
+        <main class="main-content">
+            <section class="search-section">
+                <div class="search-container">
+                    <input 
+                        type="text" 
+                        id="city-input" 
+                        class="search-input" 
+                        placeholder="Search for a city..."
+                        autocomplete="off"
+                    >
+                    <button id="search-btn" class="search-btn">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <path d="m21 21-4.35-4.35"></path>
+                        </svg>
+                    </button>
+                </div>
+                <button id="location-btn" class="location-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+                        <circle cx="12" cy="10" r="3"></circle>
+                    </svg>
+                    Use My Location
+                </button>
+            </section>
+
+            <section id="error-section" class="error-section hidden">
+                <div class="error-card">
+                    <span class="error-icon">⚠️</span>
+                    <p id="error-message">City not found. Please try again.</p>
+                </div>
+            </section>
+
+            <section id="loading-section" class="loading-section hidden">
+                <div class="loader"></div>
+                <p>Fetching weather data...</p>
+            </section>
+
+            <section id="weather-section" class="weather-section hidden">
+                <div class="current-weather-card">
+                    <div class="weather-header">
+                        <div class="location-info">
+                            <h2 id="city-name">--</h2>
+                            <p id="date-time" class="date-time">--</p>
+                        </div>
+                        <div class="weather-icon-container">
+                            <img id="weather-icon" src="" alt="Weather icon" class="weather-icon">
+                        </div>
+                    </div>
+                    
+                    <div class="temperature-section">
+                        <span id="temperature" class="temperature">--</span>
+                        <span class="temperature-unit">°C</span>
+                        <p id="weather-description" class="weather-description">--</p>
+                    </div>
+
+                    <div class="weather-details">
+                        <div class="detail-item">
+                            <div class="detail-icon">💧</div>
+                            <div class="detail-info">
+                                <span class="detail-value" id="humidity">--</span>
+                                <span class="detail-label">Humidity</span>
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-icon">💨</div>
+                            <div class="detail-info">
+                                <span class="detail-value" id="wind-speed">--</span>
+                                <span class="detail-label">Wind Speed</span>
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-icon">🌡️</div>
+                            <div class="detail-info">
+                                <span class="detail-value" id="feels-like">--</span>
+                                <span class="detail-label">Feels Like</span>
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-icon">👁️</div>
+                            <div class="detail-info">
+                                <span class="detail-value" id="visibility">--</span>
+                                <span class="detail-label">Visibility</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="forecast-section">
+                    <h3 class="forecast-title">5-Day Forecast</h3>
+                    <div id="forecast-container" class="forecast-container">
+                        <!-- Forecast items will be dynamically inserted here -->
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>Powered by <a href="https://openweathermap.org/" target="_blank" rel="noopener">OpenWeatherMap</a></p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
